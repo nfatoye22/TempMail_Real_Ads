@@ -1,0 +1,1523 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Temporary Email Service</title>
+
+<!-- Google AdSense -->
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-2708832535381203"
+crossorigin="anonymous"></script>
+
+<style>
+:root{
+--bg: #0a0b10;
+--card: rgba(23, 27, 34, 0.7);
+--text: #e8e8e8;
+--muted: #b5b8c4;
+--accent: #6d9cff;
+--accent-light: #8ab4ff;
+--green: #33d69f;
+--red: #ff6b6b;
+--purple: #a78bfa;
+--shadow: 0 8px 32px rgba(0, 0, 0, 0.3);
+--glass-bg: rgba(255, 255, 255, 0.05);
+--glass-border: rgba(255, 255, 255, 0.1);
+}
+
+* {
+margin: 0;
+padding: 0;
+box-sizing: border-box;
+}
+
+html, body {
+height: 100%;
+font-family: 'Inter', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, 'Open Sans', 'Helvetica Neue', sans-serif;
+background: linear-gradient(135deg, #0a0b10 0%, #1a1f2e 100%);
+color: var(--text);
+overflow-x: hidden;
+}
+
+/* Animated background */
+body::before {
+content: '';
+position: fixed;
+top: 0;
+left: 0;
+width: 100%;
+height: 100%;
+background:
+radial-gradient(circle at 20% 20%, rgba(109, 156, 255, 0.15) 0%, transparent 50%),
+radial-gradient(circle at 80% 80%, rgba(167, 139, 250, 0.1) 0%, transparent 50%),
+radial-gradient(circle at 40% 40%, rgba(51, 214, 159, 0.05) 0%, transparent 50%);
+z-index: -1;
+animation: backgroundMove 20s ease infinite;
+}
+
+@keyframes backgroundMove {
+0%, 100% { transform: translate(0, 0); }
+50% { transform: translate(-20px, -20px); }
+}
+
+.container {
+max-width: 1200px;
+margin: 0 auto;
+padding: 20px;
+min-height: 100vh;
+display: flex;
+flex-direction: column;
+}
+
+/* Header */
+.header {
+display: flex;
+align-items: center;
+justify-content: space-between;
+margin-bottom: 30px;
+padding: 15px 0;
+animation: fadeInDown 0.6s ease;
+}
+
+.brand {
+display: flex;
+align-items: center;
+gap: 15px;
+}
+
+.brand .dot {
+width: 12px;
+height: 12px;
+border-radius: 50%;
+background: var(--accent);
+box-shadow: 0 0 0 6px rgba(109, 156, 255, 0.2);
+animation: pulse 2s infinite;
+}
+
+@keyframes pulse {
+0% { box-shadow: 0 0 0 0 rgba(109, 156, 255, 0.4); }
+70% { box-shadow: 0 0 0 10px rgba(109, 156, 255, 0); }
+100% { box-shadow: 0 0 0 0 rgba(109, 156, 255, 0); }
+}
+
+.brand-title {
+font-size: 18px;
+font-weight: 600;
+background: linear-gradient(90deg, var(--accent), var(--purple));
+-webkit-background-clip: text;
+-webkit-text-fill-color: transparent;
+background-clip: text;
+}
+
+/* Header Navigation */
+.header-nav {
+display: flex;
+gap: 15px;
+}
+
+.header-link {
+color: var(--muted);
+text-decoration: none;
+font-size: 14px;
+transition: color 0.3s ease;
+}
+
+.header-link:hover {
+color: var(--accent-light);
+}
+
+/* Google AdSense Styles */
+.ad-container {
+margin: 20px 0;
+overflow: hidden;
+border-radius: 8px;
+background-color: #fff;
+box-shadow: 0 1px 3px rgba(0,0,0,0.12), 0 1px 2px rgba(0,0,0,0.24);
+position: relative;
+}
+
+.ad-label {
+position: absolute;
+top: 0;
+right: 0;
+background-color: rgba(0,0,0,0.7);
+color: #fff;
+font-size: 10px;
+padding: 2px 5px;
+border-bottom-left-radius: 4px;
+z-index: 1;
+text-transform: uppercase;
+letter-spacing: 0.5px;
+}
+
+.ad-content {
+display: flex;
+align-items: center;
+justify-content: center;
+min-height: 90px;
+padding: 10px;
+}
+
+.ad-placeholder {
+color: #555;
+font-size: 14px;
+text-align: center;
+font-weight: 500;
+}
+
+/* Leaderboard Ad */
+.ad-leaderboard {
+width: 100%;
+height: 90px;
+}
+
+/* Rectangle Ads */
+.ad-rectangle {
+width: 100%;
+height: 250px;
+}
+
+/* Large Rectangle Ads */
+.ad-large-rectangle {
+width: 100%;
+height: 280px;
+}
+
+/* Responsive Ad */
+.ad-responsive {
+width: 100%;
+height: 250px;
+}
+
+/* Ad Rotation Indicator */
+.ad-rotation-indicator {
+position: absolute;
+top: 0;
+left: 0;
+background-color: rgba(109, 156, 255, 0.7);
+color: #fff;
+font-size: 10px;
+padding: 2px 5px;
+border-bottom-right-radius: 4px;
+z-index: 1;
+text-transform: uppercase;
+letter-spacing: 0.5px;
+}
+
+/* Ad Approval Notice */
+.ad-approval-notice {
+background: rgba(109, 156, 255, 0.1);
+border: 1px solid var(--glass-border);
+border-radius: 12px;
+padding: 15px;
+margin-bottom: 20px;
+text-align: center;
+font-size: 14px;
+color: var(--muted);
+animation: fadeIn 0.8s ease;
+}
+
+.ad-approval-notice strong {
+color: var(--accent-light);
+}
+
+/* Email Display Card */
+.email-card {
+background: var(--glass-bg);
+backdrop-filter: blur(10px);
+border: 1px solid var(--glass-border);
+border-radius: 20px;
+padding: 25px;
+margin-bottom: 25px;
+box-shadow: var(--shadow);
+animation: fadeIn 0.8s ease;
+transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.email-card:hover {
+transform: translateY(-5px);
+box-shadow: 0 12px 40px rgba(0, 0, 0, 0.4);
+}
+
+.email-content {
+display: flex;
+flex-direction: column;
+gap: 10px;
+margin-bottom: 20px;
+}
+
+.email-address {
+font-size: clamp(24px, 5vw, 42px);
+font-weight: 800;
+letter-spacing: -0.5px;
+background: linear-gradient(90deg, #ffffff, var(--accent-light));
+-webkit-background-clip: text;
+-webkit-text-fill-color: transparent;
+background-clip: text;
+text-shadow: 0 2px 10px rgba(0, 0, 0, 0.2);
+word-break: break-all;
+}
+
+.email-domain {
+font-size: 14px;
+color: var(--muted);
+padding-left: 2px;
+}
+
+.email-actions {
+display: flex;
+gap: 12px;
+flex-wrap: wrap;
+}
+
+/* Modern Buttons */
+.btn {
+display: inline-flex;
+align-items: center;
+justify-content: center;
+gap: 8px;
+padding: 12px 20px;
+border-radius: 12px;
+font-weight: 600;
+font-size: 14px;
+cursor: pointer;
+border: none;
+transition: all 0.3s ease;
+position: relative;
+overflow: hidden;
+z-index: 1;
+}
+
+.btn::before {
+content: '';
+position: absolute;
+top: 0;
+left: 0;
+width: 100%;
+height: 100%;
+background: linear-gradient(45deg, var(--accent), var(--purple));
+border-radius: 12px;
+opacity: 0;
+z-index: -1;
+transition: opacity 0.3s ease;
+}
+
+.btn:hover::before {
+opacity: 0.2;
+}
+
+.btn:active {
+transform: scale(0.96);
+}
+
+.btn-primary {
+background: linear-gradient(45deg, var(--accent), var(--accent-light));
+color: white;
+box-shadow: 0 4px 15px rgba(109, 156, 255, 0.3);
+}
+
+.btn-primary:hover {
+box-shadow: 0 6px 20px rgba(109, 156, 255, 0.4);
+}
+
+.btn-secondary {
+background: var(--glass-bg);
+color: var(--text);
+border: 1px solid var(--glass-border);
+}
+
+.btn-danger {
+background: rgba(255, 107, 107, 0.15);
+color: var(--red);
+border: 1px solid rgba(255, 107, 107, 0.3);
+}
+
+.btn-danger:hover {
+background: rgba(255, 107, 107, 0.25);
+}
+
+.btn-success {
+background: rgba(51, 214, 159, 0.15);
+color: var(--green);
+border: 1px solid rgba(51, 214, 159, 0.3);
+}
+
+.btn-success:hover {
+background: rgba(51, 214, 159, 0.25);
+}
+
+.btn:disabled {
+opacity: 0.6;
+cursor: not-allowed;
+}
+
+/* Info Cards */
+.info-cards {
+display: grid;
+grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+gap: 20px;
+margin-bottom: 30px;
+}
+
+.info-card {
+background: var(--glass-bg);
+backdrop-filter: blur(10px);
+border: 1px solid var(--glass-border);
+border-radius: 16px;
+padding: 20px;
+display: flex;
+align-items: center;
+justify-content: space-between;
+box-shadow: var(--shadow);
+transition: transform 0.3s ease, box-shadow 0.3s ease;
+animation: fadeInUp 0.8s ease;
+}
+
+.info-card:hover {
+transform: translateY(-5px);
+box-shadow: 0 12px 40px rgba(0, 0, 0, 0.4);
+}
+
+.info-left {
+display: flex;
+align-items: center;
+gap: 12px;
+}
+
+.info-badge {
+padding: 6px 12px;
+border-radius: 30px;
+font-size: 12px;
+font-weight: 600;
+display: flex;
+align-items: center;
+gap: 5px;
+}
+
+.badge-timer {
+background: rgba(109, 156, 255, 0.2);
+color: var(--accent);
+}
+
+.badge-status {
+background: rgba(51, 214, 159, 0.2);
+color: var(--green);
+}
+
+.info-text {
+font-size: 14px;
+color: var(--muted);
+}
+
+/* Main Content */
+.main-content {
+display: grid;
+grid-template-columns: 1fr;
+gap: 25px;
+flex: 1;
+}
+
+@media (min-width: 900px) {
+.main-content {
+grid-template-columns: 1.2fr 0.8fr;
+}
+}
+
+/* Inbox */
+.inbox-card {
+background: var(--glass-bg);
+backdrop-filter: blur(10px);
+border: 1px solid var(--glass-border);
+border-radius: 20px;
+padding: 20px;
+box-shadow: var(--shadow);
+display: flex;
+flex-direction: column;
+animation: fadeInLeft 0.8s ease;
+height: 500px;
+overflow: hidden;
+}
+
+.inbox-header {
+display: flex;
+justify-content: space-between;
+align-items: center;
+margin-bottom: 15px;
+padding-bottom: 15px;
+border-bottom: 1px solid var(--glass-border);
+}
+
+.inbox-title {
+font-size: 18px;
+font-weight: 600;
+}
+
+.messages-container {
+flex: 1;
+overflow-y: auto;
+padding-right: 5px;
+}
+
+.messages-container::-webkit-scrollbar {
+width: 6px;
+}
+
+.messages-container::-webkit-scrollbar-track {
+background: rgba(255, 255, 255, 0.05);
+border-radius: 3px;
+}
+
+.messages-container::-webkit-scrollbar-thumb {
+background: rgba(255, 255, 255, 0.1);
+border-radius: 3px;
+}
+
+.messages-container::-webkit-scrollbar-thumb:hover {
+background: rgba(255, 255, 255, 0.2);
+}
+
+.message {
+background: rgba(0, 0, 0, 0.2);
+border: 1px solid var(--glass-border);
+border-radius: 12px;
+padding: 15px;
+margin-bottom: 12px;
+cursor: pointer;
+transition: all 0.3s ease;
+animation: slideIn 0.4s ease;
+}
+
+@keyframes slideIn {
+from {
+opacity: 0;
+transform: translateY(10px);
+}
+to {
+opacity: 1;
+transform: translateY(0);
+}
+}
+
+.message:hover {
+background: rgba(0, 0, 0, 0.3);
+transform: translateX(5px);
+box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+}
+
+.message-header {
+display: flex;
+justify-content: space-between;
+margin-bottom: 8px;
+}
+
+.message-sender {
+font-weight: 600;
+font-size: 14px;
+color: var(--accent-light);
+}
+
+.message-time {
+font-size: 12px;
+color: var(--muted);
+}
+
+.message-subject {
+font-weight: 600;
+margin-bottom: 5px;
+font-size: 15px;
+}
+
+.message-preview {
+font-size: 13px;
+color: var(--muted);
+white-space: nowrap;
+overflow: hidden;
+text-overflow: ellipsis;
+}
+
+.empty-state {
+display: flex;
+flex-direction: column;
+align-items: center;
+justify-content: center;
+height: 100%;
+color: var(--muted);
+text-align: center;
+padding: 20px;
+}
+
+.empty-icon {
+width: 60px;
+height: 60px;
+margin-bottom: 15px;
+opacity: 0.5;
+}
+
+/* Ad Panel */
+.ad-panel {
+background: var(--glass-bg);
+backdrop-filter: blur(10px);
+border: 1px solid var(--glass-border);
+border-radius: 20px;
+padding: 20px;
+box-shadow: var(--shadow);
+display: flex;
+flex-direction: column;
+gap: 20px;
+animation: fadeInRight 0.8s ease;
+}
+
+.ad-panel-title {
+font-size: 18px;
+font-weight: 600;
+margin-bottom: 10px;
+color: var(--accent-light);
+}
+
+/* Footer */
+.footer {
+margin-top: 40px;
+padding: 20px 0;
+text-align: center;
+border-top: 1px solid var(--glass-border);
+color: var(--muted);
+font-size: 14px;
+animation: fadeInUp 0.8s ease;
+}
+
+.footer-links {
+display: flex;
+justify-content: center;
+gap: 20px;
+margin-bottom: 15px;
+}
+
+.footer-link {
+color: var(--muted);
+text-decoration: none;
+transition: color 0.3s ease;
+}
+
+.footer-link:hover {
+color: var(--accent-light);
+}
+
+.footer-adsense {
+margin-top: 15px;
+font-size: 12px;
+color: var(--muted);
+}
+
+/* Loading Spinner */
+.spinner {
+display: inline-block;
+width: 18px;
+height: 18px;
+border: 2px solid rgba(255, 255, 255, 0.3);
+border-radius: 50%;
+border-top-color: var(--accent);
+animation: spin 0.8s linear infinite;
+}
+
+@keyframes spin {
+to { transform: rotate(360deg); }
+}
+
+/* Animations */
+@keyframes fadeIn {
+from { opacity: 0; }
+to { opacity: 1; }
+}
+
+@keyframes fadeInDown {
+from {
+opacity: 0;
+transform: translateY(-20px);
+}
+to {
+opacity: 1;
+transform: translateY(0);
+}
+}
+
+@keyframes fadeInUp {
+from {
+opacity: 0;
+transform: translateY(20px);
+}
+to {
+opacity: 1;
+transform: translateY(0);
+}
+}
+
+@keyframes fadeInLeft {
+from {
+opacity: 0;
+transform: translateX(-20px)
+}
+to {
+opacity: 1;
+transform: translateX(0);
+}
+}
+
+@keyframes fadeInRight {
+from {
+opacity: 0;
+transform: translateX(20px)
+}
+to {
+opacity: 1;
+transform: translateX(0);
+}
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+.container {
+padding: 15px;
+}
+
+.header {
+margin-bottom: 20px;
+}
+
+.header-nav {
+display: none;
+}
+
+.email-address {
+font-size: 28px;
+}
+
+.email-actions {
+justify-content: center;
+}
+
+.info-cards {
+grid-template-columns: 1fr;
+}
+
+.inbox-card {
+height: 400px;
+}
+
+.footer-links {
+flex-direction: column;
+gap: 10px;
+}
+}
+
+@media (max-width: 480px) {
+.email-card {
+padding: 20px;
+}
+
+.btn {
+padding: 10px 15px;
+font-size: 13px;
+}
+
+.info-card {
+padding: 15px;
+}
+
+.inbox-card {
+height: 350px;
+}
+}
+</style>
+</head>
+<body>
+<div class="container" id="app">
+<header class="header">
+<div class="brand">
+<span class="dot"></span>
+<div class="brand-title">Temporary Email Service</div>
+</div>
+<nav class="header-nav">
+<a href="#" class="header-link" id="privacyLink">Privacy Policy</a>
+<a href="#" class="header-link" id="termsLink">Terms of Service</a>
+</nav>
+</header>
+
+<!-- AdSense Approval Notice -->
+<div class="ad-approval-notice">
+<strong>AdSense Status:</strong> This website is currently under review for Google AdSense approval.
+Ad spaces may appear blank or show public service announcements during this period.
+Thank you for your patience!
+</div>
+
+<!-- Top Leaderboard Ad -->
+<div class="ad-container ad-leaderboard" id="topAd">
+<div class="ad-rotation-indicator" id="topAdIndicator">Ad 1</div>
+<div class="ad-label">Advertisement</div>
+<div class="ad-content" id="topAdContent">
+<!-- Google AdSense Leaderboard Ad will be inserted here -->
+</div>
+</div>
+
+<!-- Email Display Card -->
+<div class="email-card">
+<div class="email-content">
+<div class="email-address" id="emailDisplay">
+<span class="spinner"></span>
+</div>
+<div class="email-domain" id="emailDomain">Creating your inbox...</div>
+</div>
+<div class="email-actions">
+<button class="btn btn-secondary" id="copyEmail">
+<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+<rect width="14" height="14" x="8" y="8" rx="2" ry="2"></rect>
+<path d="m4 16c-1.1 0-2-.9-2-2v-10c0-1.1.a9-2 2-2 2-2z"></path>
+</svg>
+Copy
+</button>
+<button class="btn btn-secondary" id="refreshBtn">
+<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+<path d="M3 12a9 9 0 0 1 9-9 9.75 9.75 0 0 1 6.74 2.74L21 8"></path>
+<path d="M21 3v5h-5"></path>
+<path d="M21 12a9 9 0 0 1-9 9 9.75 9.75 0 0 1-6.74-2.74L3 16"></path>
+<path d="M8 16H3v5"></path>
+</svg>
+Refresh
+</button>
+<button class="btn btn-success" id="generateNewEmailBtn">
+<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+<path d="M12 2v4m0 12v4M4.93 4.93l2.83 2.83m8.48 8.48l2.83 2.83M2 12h4m12 0h4M4.93 19.07l2.83-2.83m8.48-8.48l2.83-2.83"></path>
+</svg>
+Generate New Email
+</button>
+<button class="btn btn-danger" id="deleteAccountBtn">
+<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+<path d="M3 6h18"></path>
+<path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"></path>
+</svg>
+Delete
+</button>
+</div>
+</div>
+
+<!-- Info Cards -->
+<div class="info-cards">
+<div class="info-card">
+<div class="info-left">
+<div class="info-badge badge-timer">
+<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+<circle cx="12" cy="12" r="10"></circle>
+<polyline points="12 6 12 12 16 14"></polyline>
+</svg>
+<span id="timerLabel">10:00</span>
+</div>
+<div class="info-text">time remaining</div>
+</div>
+<button class="btn btn-secondary" id="extendBtn">Extend 5m</button>
+</div>
+
+<div class="info-card">
+<div class="info-left">
+<div class="info-badge badge-status">
+<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+<path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"></path>
+<polyline points="22 4 12 14.01 9 11.01"></polyline>
+</svg>
+Active
+</div>
+<div class="info-text">Account is ready</div>
+</div>
+<button class="btn btn-primary" id="newAccountBtn">New Email</button>
+</div>
+</div>
+
+<!-- Main Content -->
+<div class="main-content">
+<!-- Inbox -->
+<div class="inbox-card">
+<div class="inbox-header">
+<div class="inbox-title">Inbox</div>
+<div class="info-badge badge-timer" id="unseenCount">0 new</div>
+</div>
+<div class="messages-container" id="messages">
+<div class="empty-state">
+<svg class="empty-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+<path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.a9-2 2-2 2-2z"></path>
+<polyline points="22,6 12,13 2,6"></polyline>
+</svg>
+<p>Loading messages...</p>
+</div>
+</div>
+</div>
+
+<!-- Ad Panel -->
+<div class="ad-panel">
+<h3 class="ad-panel-title">Advertisement</h3>
+
+<!-- Rectangle Ad -->
+<div class="ad-container ad-rectangle" id="sidebarAd">
+<div class="ad-rotation-indicator" id="sidebarAdIndicator">Ad 2</div>
+<div class="ad-label">Advertisement</div>
+<div class="ad-content" id="sidebarAdContent">
+<!-- Google AdSense Rectangle Ad will be inserted here -->
+</div>
+</div>
+
+<!-- Large Rectangle Ad -->
+<div class="ad-container ad-large-rectangle" id="sidebarAd2">
+<div class="ad-rotation-indicator" id="sidebarAd2Indicator">Ad 3</div>
+<div class="ad-label">Advertisement</div>
+<div class="ad-content" id="sidebarAd2Content">
+<!-- Google AdSense Large Rectangle Ad will be inserted here -->
+</div>
+</div>
+</div>
+</div>
+
+<!-- Bottom Leaderboard Ad -->
+<div class="ad-container ad-leaderboard" style="margin-top: 30px;" id="bottomAd">
+<div class="ad-rotation-indicator" id="bottomAdIndicator">Ad 4</div>
+<div class="ad-label">Advertisement</div>
+<div class="ad-content" id="bottomAdContent">
+<!-- Google AdSense Leaderboard Ad will be inserted here -->
+</div>
+</div>
+
+<!-- Footer -->
+<footer class="footer">
+<div class="footer-links">
+<a href="#" class="footer-link" id="footerPrivacyLink">Privacy Policy</a>
+<a href="#" class="footer-link" id="footerTermsLink">Terms of Service</a>
+<a href="#" class="footer-link" id="contactLink">Contact Us</a>
+</div>
+<p>&copy; 2023 Temporary Email Service. All rights reserved.</p>
+<div class="footer-adsense">
+This website uses Google AdSense to serve advertisements.
+AdSense uses cookies to personalize ads.
+You can opt out of personalized advertising by visiting
+<a href="https://www.google.com/settings/ads" target="_blank" style="color: var(--accent-light);">Google's Ads Settings</a>.
+</div>
+</footer>
+</div>
+
+<script>
+// Mail.tm API client
+class MailTmAPI {
+constructor() {
+this.token = null;
+this.accountId = null;
+this.address = null;
+this.domain = null;
+this.intervalId = null;
+this.baseURL = 'https://api.mail.tm';
+}
+
+async createAccount() {
+try {
+// Generate random username and password
+const username = 'user' + Math.random().toString(36).substring(2, 10);
+const password = Math.random().toString(36).substring(2, 10);
+
+// Get available domains
+const domainsResponse = await fetch(`${this.baseURL}/domains`);
+const domainsData = await domainsResponse.json();
+
+if (!domainsResponse.ok || !domainsData['hydra:member'] || domainsData['hydra:member'].length === 0) {
+throw new Error('Failed to get domains');
+}
+
+const domain = domainsData['hydra:member'][0].domain;
+
+// Create account
+const accountResponse = await fetch(`${this.baseURL}/accounts`, {
+method: 'POST',
+headers: { 'Content-Type': 'application/json' },
+body: JSON.stringify({
+address: `${username}@${domain}`,
+password
+})
+});
+
+const accountData = await accountResponse.json();
+
+if (!accountResponse.ok) {
+throw new Error(accountData.detail || 'Failed to create account');
+}
+
+// Get token
+const tokenResponse = await fetch(`${this.baseURL}/token`, {
+method: 'POST',
+headers: { 'Content-Type': 'application/json' },
+body: JSON.stringify({
+address: `${username}@${domain}`,
+password
+})
+});
+
+const tokenData = await tokenResponse.json();
+
+if (!tokenResponse.ok) {
+throw new Error(tokenData.detail || 'Failed to get token');
+}
+
+this.token = tokenData.token;
+this.accountId = accountData.id;
+this.address = accountData.address;
+this.domain = domain;
+
+return {
+address: this.address,
+domain: this.domain
+};
+} catch (error) {
+console.error('Error creating account:', error);
+throw error;
+}
+}
+
+async getMessages() {
+if (!this.token) return [];
+
+try {
+const response = await fetch(`${this.baseURL}/messages`, {
+headers: { 'Authorization': `Bearer ${this.token}` }
+});
+
+if (!response.ok) {
+if (response.status === 401) {
+// Token expired, clear it
+this.token = null;
+throw new Error('Session expired');
+}
+throw new Error('Failed to fetch messages');
+}
+
+const data = await response.json();
+return data['hydra:member'] || [];
+} catch (error) {
+console.error('Error fetching messages:', error);
+throw error;
+}
+}
+
+async getMessage(id) {
+if (!this.token) return null;
+
+try {
+const response = await fetch(`${this.baseURL}/messages/${id}`, {
+headers: { 'Authorization': `Bearer ${this.token}` }
+});
+
+if (!response.ok) {
+throw new Error('Failed to fetch message');
+}
+
+return await response.json();
+} catch (error) {
+console.error('Error fetching message:', error);
+throw error;
+}
+}
+
+async deleteAccount() {
+if (!this.token || !this.accountId) return false;
+
+try {
+const response = await fetch(`${this.baseURL}/accounts/${this.accountId}`, {
+method: 'DELETE',
+headers: { 'Authorization': `Bearer ${this.token}` }
+});
+
+if (response.ok) {
+this.token = null;
+this.accountId = null;
+this.address = null;
+this.domain = null;
+return true;
+}
+
+return false;
+} catch (error) {
+console.error('Error deleting account:', error);
+return false;
+}
+}
+
+startPolling(callback, interval = 5000) {
+this.stopPolling();
+this.intervalId = setInterval(async () => {
+try {
+const messages = await this.getMessages();
+callback(messages);
+} catch (error) {
+console.error('Polling error:', error);
+// If session expired, stop polling
+if (error.message === 'Session expired') {
+this.stopPolling();
+showToast('Session expired. Please create a new account.', 'error');
+}
+}
+}, interval);
+}
+
+stopPolling() {
+if (this.intervalId) {
+clearInterval(this.intervalId);
+this.intervalId = null;
+}
+}
+}
+
+// Initialize API client
+const mailTmAPI = new MailTmAPI();
+
+// State
+let currentMessages = [];
+let timeRemaining = 10 * 60; // 10 minutes in seconds
+let timerInterval = null;
+let lastMessageId = 0;
+let isProcessing = false;
+
+// DOM elements
+const emailDisplay = document.getElementById('emailDisplay');
+const emailDomain = document.getElementById('emailDomain');
+const messagesContainer = document.getElementById('messages');
+const unseenCount = document.getElementById('unseenCount');
+const timerLabel = document.getElementById('timerLabel');
+
+// Buttons
+const copyEmailBtn = document.getElementById('copyEmail');
+const refreshBtn = document.getElementById('refreshBtn');
+const generateNewEmailBtn = document.getElementById('generateNewEmailBtn');
+const deleteAccountBtn = document.getElementById('deleteAccountBtn');
+const extendBtn = document.getElementById('extendBtn');
+const newAccountBtn = document.getElementById('newAccountBtn');
+
+// AdSense rotation
+const adSlots = [
+'4330270745', '6603449987', '6709022070', '6962542631', '6170552754',
+'8902310269', '5978981067', '5204368716', '1265123705', '6325878694'
+];
+
+const adContainers = [
+{ id: 'topAd', contentId: 'topAdContent', indicator: 'topAdIndicator', format: 'auto', width: 728, height: 90 },
+{ id: 'sidebarAd', contentId: 'sidebarAdContent', indicator: 'sidebarAdIndicator', format: 'rectangle', width: 300, height: 250 },
+{ id: 'sidebarAd2', contentId: 'sidebarAd2Content', indicator: 'sidebarAd2Indicator', format: 'large_rectangle', width: 336, height: 280 },
+{ id: 'bottomAd', contentId: 'bottomAdContent', indicator: 'bottomAdIndicator', format: 'auto', width: 728, height: 90 }
+];
+
+let currentAdIndices = [0, 1, 2, 3];
+
+// Initialize app
+async function initApp() {
+try {
+// Create account
+const account = await mailTmAPI.createAccount();
+renderEmail(account.address, account.domain);
+
+// Start message polling
+mailTmAPI.startPolling(handleNewMessages);
+
+// Start timer
+startTimer();
+
+// Initial message fetch
+const messages = await mailTmAPI.getMessages();
+handleNewMessages(messages);
+
+// Initialize ad rotation after a short delay to ensure DOM is ready
+setTimeout(() => {
+initAdRotation();
+}, 1000);
+
+showToast('Temporary email created successfully!', 'success');
+} catch (error) {
+console.error('Initialization error:', error);
+emailDisplay.innerHTML = '<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"></circle><line x1="12" y1="8" x2="12" y2="12"></line><line x1="12" y1="16" x2="12.01" y2="16"></line></svg>';
+emailDomain.textContent = 'Failed to create email. Please try again.';
+showToast('Failed to create temporary email. Please refresh the page.', 'error');
+}
+}
+
+// Render email address
+function renderEmail(address, domain) {
+emailDisplay.textContent = address;
+emailDomain.textContent = `inbox: ${domain}`;
+}
+
+// Handle new messages
+function handleNewMessages(messages) {
+// Sort messages by date (newest first)
+messages.sort((a, b) => new Date(b.createdAt) - new Date(a.createdAt));
+
+// Check for new messages
+const newMessages = messages.filter(msg => msg.id > lastMessageId);
+if (newMessages.length > 0) {
+lastMessageId = Math.max(...messages.map(msg => msg.id));
+updateUnseenCount(newMessages.length);
+}
+
+// Update current messages
+currentMessages = messages;
+
+// Render messages
+renderMessages(messages);
+}
+
+// Render messages in the inbox
+function renderMessages(messages) {
+// Clear existing messages
+while (messagesContainer.firstChild) {
+messagesContainer.removeChild(messagesContainer.firstChild);
+}
+
+if (messages.length === 0) {
+messagesContainer.innerHTML = `
+<div class="empty-state">
+<svg class="empty-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+<path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.a9-2 2-2 2-2z"></path>
+<polyline points="22,6 12,13 2,6"></polyline>
+</svg>
+<p>No messages yet. Waiting for new mail...</p>
+</div>
+`;
+return;
+}
+
+messages.forEach(message => {
+const messageEl = document.createElement('div');
+messageEl.className = 'message';
+messageEl.setAttribute('data-id', message.id);
+
+const date = new Date(message.createdAt);
+const formattedDate = date.toLocaleTimeString();
+
+messageEl.innerHTML = `
+<div class="message-header">
+<div class="message-sender">${escapeHtml(message.from.name || message.from.address)}</div>
+<div class="message-time">${formattedDate}</div>
+</div>
+<div class="message-subject">${escapeHtml(message.subject)}</div>
+<div class="message-preview">${escapeHtml(message.intro)}</div>
+`;
+
+messageEl.addEventListener('click', () => viewMessage(message.id));
+messagesContainer.appendChild(messageEl);
+});
+}
+
+// View full message
+async function viewMessage(id) {
+try {
+const message = await mailTmAPI.getMessage(id);
+if (!message) return;
+
+alert(`From: ${message.from.name || message.from.address}\nSubject: ${message.subject}\n\n${message.text}`);
+} catch (error) {
+console.error('Error viewing message:', error);
+showToast('Failed to load message content.', 'error');
+}
+}
+
+// Update unseen message count
+function updateUnseenCount(count) {
+const currentCount = parseInt(unseenCount.textContent) || 0;
+unseenCount.textContent = `${currentCount + count} new`;
+}
+
+// Start countdown timer
+function startTimer() {
+if (timerInterval) clearInterval(timerInterval);
+
+timerInterval = setInterval(() => {
+timeRemaining--;
+
+const minutes = Math.floor(timeRemaining / 60);
+const seconds = timeRemaining % 60;
+timerLabel.textContent = `${minutes.toString().padStart(2, '0')}:${seconds.toString().padStart(2, '0')}`;
+
+if (timeRemaining <= 0) {
+clearInterval(timerInterval);
+handleAccountExpiry();
+}
+}, 1000);
+}
+
+// Handle account expiry
+async function handleAccountExpiry() {
+showToast('Account expired. Creating a new one...', 'info');
+
+// Delete current account
+await mailTmAPI.deleteAccount();
+
+// Reset UI
+emailDisplay.innerHTML = '<span class="spinner"></span>';
+emailDomain.textContent = 'Creating your inbox...';
+messagesContainer.innerHTML = `
+<div class="empty-state">
+<svg class="empty-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+<path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.a9-2 2-2 2-2z"></path>
+<polyline points="22,6 12,13 2,6"></polyline>
+</svg>
+<p>Loading messages...</p>
+</div>
+`;
+unseenCount.textContent = '0 new';
+timeRemaining = 10 * 60;
+
+// Create new account
+try {
+const account = await mailTmAPI.createAccount();
+renderEmail(account.address, account.domain);
+startTimer();
+showToast('New temporary email created!', 'success');
+} catch (error) {
+console.error('Error creating new account:', error);
+emailDisplay.innerHTML = '<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"></circle><line x1="12" y1="8" x2="12" y2="12"></line><line x1="12" y1="16" x2="12.01" y2="16"></line></svg>';
+emailDomain.textContent = 'Failed to create email. Please refresh the page.';
+showToast('Failed to create new email. Please refresh the page.', 'error');
+}
+}
+
+// Extend timer
+function extendTimer() {
+timeRemaining += 5 * 60; // Add 5 minutes
+showToast('Timer extended by 5 minutes', 'success');
+}
+
+// Generate new email
+async function generateNewEmail() {
+if (isProcessing) return;
+
+isProcessing = true;
+generateNewEmailBtn.disabled = true;
+generateNewEmailBtn.innerHTML = '<span class="spinner"></span> Generate New Email';
+
+try {
+// Delete current account
+await mailTmAPI.deleteAccount();
+
+// Reset UI
+emailDisplay.innerHTML = '<span class="spinner"></span>';
+emailDomain.textContent = 'Creating your inbox...';
+messagesContainer.innerHTML = `
+<div class="empty-state">
+<svg class="empty-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+<path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.a9-2 2-2 2-2z"></path>
+<polyline points="22,6 12,13 2,6"></polyline>
+</svg>
+<p>Loading messages...</p>
+</div>
+`;
+unseenCount.textContent = '0 new';
+timeRemaining = 10 * 60;
+
+// Create new account
+const account = await mailTmAPI.createAccount();
+renderEmail(account.address, account.domain);
+startTimer();
+showToast('New temporary email generated!', 'success');
+} catch (error) {
+console.error('Error generating new email:', error);
+emailDisplay.innerHTML = '<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"></circle><line x1="12" y1="8" x2="12" y2="12"></line><line x1="12" y1="16" x2="12.01" y2="16"></line></svg>';
+emailDomain.textContent = 'Failed to create email. Please refresh the page.';
+showToast('Failed to generate new email. Please refresh the page.', 'error');
+} finally {
+isProcessing = false;
+generateNewEmailBtn.disabled = false;
+generateNewEmailBtn.innerHTML = `
+<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+<path d="M12 2v4m0 12v4M4.93 4.93l2.83 2.83m8.48 8.48l2.83 2.83M2 12h4m12 0h4M4.93 19.07l2.83-2.83m8.48-8.48l2.83-2.83"></path>
+</svg>
+Generate New Email
+`;
+}
+}
+
+// Setup event listeners
+function setupEventListeners() {
+// Copy email
+copyEmailBtn.addEventListener('click', () => {
+const email = emailDisplay.textContent;
+navigator.clipboard.writeText(email).then(() => {
+showToast('Email copied to clipboard', 'success');
+}).catch(() => {
+showToast('Failed to copy email', 'error');
+});
+});
+
+// Refresh messages
+refreshBtn.addEventListener('click', async () => {
+if (isProcessing) return;
+
+isProcessing = true;
+refreshBtn.disabled = true;
+refreshBtn.innerHTML = '<span class="spinner"></span> Refresh';
+
+try {
+const messages = await mailTmAPI.getMessages();
+handleNewMessages(messages);
+showToast('Messages refreshed', 'success');
+} catch (error) {
+showToast('Failed to refresh messages', 'error');
+} finally {
+isProcessing = false;
+refreshBtn.disabled = false;
+refreshBtn.innerHTML = `
+<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+<path d="M3 12a9 9 0 0 1 9-9 9.75 9.75 0 0 1 6.74 2.74L21 8"></path>
+<path d="M21 3v5h-5"></path>
+<path d="M21 12a9 9 0 0 1-9 9 9.75 9.75 0 0 1-6.74-2.74L3 16"></path>
+<path d="M8 16H3v5"></path>
+</svg>
+Refresh
+`;
+}
+});
+
+// Generate new email
+generateNewEmailBtn.addEventListener('click', generateNewEmail);
+
+// Delete account
+deleteAccountBtn.addEventListener('click', () => {
+if (confirm('Are you sure you want to delete this account? This action cannot be undone.')) {
+generateNewEmail();
+}
+});
+
+// Extend timer
+extendBtn.addEventListener('click', () => {
+if (isProcessing) return;
+
+isProcessing = true;
+extendBtn.disabled = true;
+extendBtn.innerHTML = '<span class="spinner"></span> Extend';
+
+setTimeout(() => {
+extendTimer();
+isProcessing = false;
+extendBtn.disabled = false;
+extendBtn.textContent = 'Extend 5m';
+}, 500);
+});
+
+// New account
+newAccountBtn.addEventListener('click', () => {
+if (confirm('Are you sure you want to create a new temporary email? Your current account will be deleted.')) {
+generateNewEmail();
+}
+});
+}
+
+// Show toast notification
+function showToast(message, type = 'info') {
+const toast = document.createElement('div');
+toast.className = `toast ${type}`;
+toast.textContent = message;
+toast.style.position = 'fixed';
+toast.style.bottom = '30px';
+toast.style.right = '30px';
+toast.style.background = 'var(--card)';
+toast.style.backdropFilter = 'blur(20px)';
+toast.style.border = '1px solid var(--glass-border)';
+toast.style.borderRadius = '12px';
+toast.style.padding = '15px 20px';
+toast.style.boxShadow = '0 10px 30px rgba(0, 0, 0, 0.4)';
+toast.style.zIndex = '2000';
+toast.style.display = 'block';
+toast.style.animation = 'slideInRight 0.4s ease';
+
+if (type === 'success') {
+toast.style.borderLeft = '4px solid var(--green)';
+} else if (type === 'error') {
+toast.style.borderLeft = '4px solid var(--red)';
+} else {
+toast.style.borderLeft = '4px solid var(--accent)';
+}
+
+document.body.appendChild(toast);
+
+setTimeout(() => {
+toast.style.display = 'none';
+document.body.removeChild(toast);
+}, 3000);
+}
+
+// Escape HTML to prevent XSS
+function escapeHtml(str) {
+if (!str) return "";
+return str
+.replace(/&/g, "&amp;")
+.replace(/</g, "&lt;")
+.replace(/>/g, "&gt;")
+.replace(/"/g, "&quot;")
+.replace(/'/g, "&#039;");
+}
+
+// AdSense rotation functionality
+function initAdRotation() {
+// Initialize ads with random slots
+rotateAds();
+
+// Set up rotation interval (every 30 seconds)
+setInterval(rotateAds, 30000);
+}
+
+function rotateAds() {
+// Shuffle ad slots
+const shuffledSlots = [...adSlots].sort(() => Math.random() - 0.5);
+
+// Update each ad container with a new slot
+adContainers.forEach((container, index) => {
+const contentDiv = document.getElementById(container.contentId);
+const indicator = document.getElementById(container.indicator);
+
+if (contentDiv) {
+// Clear existing content
+contentDiv.innerHTML = '';
+
+// Create new ad element
+const adElement = document.createElement('ins');
+adElement.className = 'adsbygoogle';
+adElement.setAttribute('data-ad-client', 'ca-pub-2708832535381203');
+adElement.setAttribute('data-ad-slot', shuffledSlots[index]);
+adElement.setAttribute('loading', 'lazy');
+
+// Set ad format based on container type
+if (container.format === 'auto') {
+adElement.setAttribute('data-ad-format', 'auto');
+adElement.setAttribute('data-full-width-responsive', 'true');
+adElement.style.display = 'block';
+adElement.style.width = '100%';
+adElement.style.height = container.height + 'px';
+} else {
+adElement.style.display = 'inline-block';
+adElement.style.width = container.width + 'px';
+adElement.style.height = container.height + 'px';
+}
+
+// Add to DOM
+contentDiv.appendChild(adElement);
+
+// Update indicator
+indicator.textContent = `Ad ${index + 1}`;
+
+// Push to adsbygoogle with a delay to ensure dimensions are set
+setTimeout(() => {
+try {
+(adsbygoogle = window.adsbygoogle || []).push({});
+} catch (e) {
+console.error('Error pushing ad:', e);
+}
+}, 100);
+}
+});
+}
+
+// Initialize on load
+window.addEventListener("DOMContentLoaded", () => {
+setupEventListeners();
+initApp();
+});
+</script>
+</body>
+</html>
